@@ -1,0 +1,48 @@
+import { chromium } from '@playwright/test'
+import assert from 'node:assert/strict'
+import { mkdir } from 'node:fs/promises'
+const browser=await chromium.launch({channel:'chrome',headless:true})
+const page=await browser.newPage({viewport:{width:1440,height:1000}})
+const errors=[]
+page.on('pageerror',error=>errors.push(error.message))
+try {
+ await page.goto('http://127.0.0.1:5192',{waitUntil:'networkidle'})
+ await page.getByRole('heading',{name:'Spaces for a life well lived.'}).waitFor()
+ assert.equal(await page.locator('.project-card').count(),4)
+ await page.getByRole('button',{name:'Workplace',exact:true}).click()
+ assert.equal(await page.locator('.project-card').count(),1)
+ await page.locator('.project-card').click()
+ await page.getByRole('dialog',{name:'Common Ground'}).waitFor()
+ await page.keyboard.press('Escape')
+ assert.equal(await page.locator('dialog[open]').count(),0)
+ await page.getByRole('button',{name:'All projects'}).click()
+ await page.getByRole('button',{name:'Interior design'}).click()
+ assert.equal(await page.locator('#service-1').isVisible(),true)
+ await page.getByRole('button',{name:'Let’s talk'}).click()
+ await page.getByLabel('Your name').fill('Test Visitor')
+ await page.getByLabel('Email address').fill('visitor@example.com')
+ await page.getByRole('button',{name:'Create my project brief'}).click()
+ await page.getByText('Your project brief is ready, Test.').waitFor()
+ const downloadPromise=page.waitForEvent('download')
+ await page.getByRole('button',{name:'Download your brief'}).click()
+ assert.equal((await downloadPromise).suggestedFilename(),'forma-project-brief.txt')
+ await page.getByRole('button',{name:'Edit project details'}).click()
+ assert.equal(await page.getByLabel('Your name').inputValue(),'Test Visitor')
+ await page.keyboard.press('Escape')
+ await page.evaluate(()=>window.scrollTo(0,0))
+ await mkdir('artifacts',{recursive:true})
+ await page.screenshot({path:'artifacts/desktop.png',fullPage:true})
+ const images=await page.locator('img').evaluateAll(imgs=>imgs.map(i=>({src:i.currentSrc,loaded:i.complete&&i.naturalWidth>0})))
+ for(const width of [390,768,1440]){
+  await page.setViewportSize({width,height:900})
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true,'No horizontal overflow at '+width)
+ }
+ await page.setViewportSize({width:390,height:844})
+ await page.getByRole('button',{name:'Open navigation'}).click()
+ await page.getByRole('navigation').getByRole('link',{name:'Studio',exact:true}).click()
+ assert.equal(await page.getByRole('button',{name:'Open navigation'}).getAttribute('aria-expanded'),'false')
+ await page.evaluate(()=>window.scrollTo(0,0))
+ await page.screenshot({path:'artifacts/mobile.png',fullPage:true})
+ assert.deepEqual(errors,[])
+ console.log(JSON.stringify({result:'PASS',checks:'Project filters, project dialog, Escape, accordion, brief creation/edit/download, mobile navigation, responsive overflow, runtime errors',images},null,2))
+} finally {await browser.close()}

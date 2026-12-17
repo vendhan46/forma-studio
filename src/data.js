@@ -1,0 +1,12 @@
+export const photo = (id, width=1400) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=85`
+export const projects = [
+{id:'01',name:'The Still House',category:'Residential',location:'Bengaluru',year:'2025',area:'3,200 sq ft',image:'photo-1600210492486-724fe5c67fb0',tag:'A softer way to come home.',description:'An open, light-filled home conceived around everyday rituals. Warm timber, textured walls and generous seating bring a quiet rhythm to the living spaces.',materials:'Oak · Lime plaster · Natural linen'},
+{id:'02',name:'Courtyard Residence',category:'Residential',location:'Mysuru',year:'2025',area:'4,800 sq ft',image:'photo-1600607687920-4e2a09cf159d',tag:'Room for light. Space to pause.',description:'A family residence shaped by the movement of daylight. Open sightlines and a restrained material palette connect intimate rooms with shared spaces.',materials:'Travertine · Teak · Brushed brass'},
+{id:'03',name:'Common Ground',category:'Workplace',location:'Bengaluru',year:'2024',area:'6,400 sq ft',image:'photo-1497366811353-6870744d04b2',tag:'Good work begins with a better space.',description:'A flexible studio for a growing creative team. Places to gather, focus and exchange ideas sit within an airy, naturally lit workspace.',materials:'Birch ply · Concrete · Recycled textiles'},
+{id:'04',name:'The Sunday Edit',category:'Hospitality',location:'Goa',year:'2024',area:'2,600 sq ft',image:'photo-1616486338812-3dadae4b4ace',tag:'A little more slow. A little more soul.',description:'An intimate retreat inspired by unhurried coastal living. Earthy finishes and tactile fabrics create a welcoming place to settle in and stay a little longer.',materials:'Rattan · Limewash · Local stone'}
+]
+export const services=[
+{title:'Architecture',text:'From the first sketch to the final detail. Buildings grounded in their setting and designed around the people who use them.',items:'Concept design / Spatial planning / Design development'},
+{title:'Interior design',text:'Considered interiors where light, texture and proportion work together. Personal spaces with a lasting sense of belonging.',items:'Space planning / Material palettes / Custom furniture'},
+{title:'Design direction',text:'A clear, cohesive vision for your space. We help bring the right materials, objects and collaborators into the conversation.',items:'Design consultation / Styling / Material curation'}
+]
